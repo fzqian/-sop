@@ -1,0 +1,10 @@
+# 自动生成的备份快照
+backups/
+
+# 工具记忆/工作记录
+.workbuddy/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo

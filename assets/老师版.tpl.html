@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企微换号 · 老师操作版</title>
+<style>
+:root{
+  --ink:#0f172a; --ink2:#334155; --ink3:#64748b;
+  --line:#e5e9f0; --bg:#f5f6f8; --card:#fff;
+  --accent:#e0592a; --accent-s:#fdf0e9;
+  --green:#0e7c66; --green-s:#e7f4f0;
+  --blue:#1d4ed8; --blue-s:#eef3ff;
+  --amber:#b45309; --amber-s:#fef7e8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 80px}
+
+/* hero */
+.hero{background:linear-gradient(155deg,#0f172a,#1a2a45 70%,#20345a);color:#fff;padding:48px 0 40px}
+.hero .wrap{padding-bottom:0}
+.tag{display:inline-block;font-size:12px;letter-spacing:.14em;color:#f6b394;border:1px solid rgba(246,179,148,.4);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+h1{font-size:36px;line-height:1.3;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:#f6b394}
+.sub{font-size:16px;color:#c3cfdf;margin:0 0 26px;max-width:640px}
+.assure{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.assure div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font-size:13.5px;color:#e2e8f0}
+.assure b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
+
+/* 区块 */
+h2{font-size:24px;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--ink3);font-size:15px;margin:0 0 20px}
+section{margin-top:52px;scroll-margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px;box-shadow:0 1px 2px rgba(15,23,42,.03),0 10px 30px rgba(15,23,42,.05)}
+.card+.card{margin-top:14px}
+h3{font-size:18px;margin:0 0 10px;font-weight:700}
+p{margin:0 0 12px}
+.small{font-size:13.5px;color:var(--ink3)}
+.fill{display:inline-block;min-width:86px;height:1.02em;border-bottom:1.6px solid rgba(100,116,139,.5);vertical-align:-3px;margin:0 3px}
+.hero .fill{border-bottom-color:rgba(255,255,255,.5)}
+.script .fill{border-bottom-color:rgba(100,116,139,.55)}
+b,strong{font-weight:700}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:6px 0}
+
+/* 分支 */
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.br{border-radius:14px;padding:18px 20px;border:1px solid}
+.br.ok{background:var(--green-s);border-color:#bfe3d8}
+.br.no{background:var(--accent-s);border-color:#f2c6b4}
+.br .h{font-weight:800;font-size:16px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.br.ok .h{color:var(--green)}
+.br.no .h{color:#a63c17}
+.br p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+/* 步骤 */
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.03),0 10px 30px rgba(15,23,42,.05)}
+.sh{display:flex;gap:16px;align-items:center;padding:20px 24px;background:#fbfcfe;border-bottom:1px solid #eef2f7}
+.sn{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.sn.grey{background:#334155}
+.sh .t{flex:1}
+.sh .t h3{margin:0;font-size:19px}
+.sh .t .who{font-size:13px;color:var(--ink3);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px}
+.c-you{background:var(--accent-s);color:#b4441b}
+.c-co{background:var(--blue-s);color:var(--blue)}
+.c-fast{background:var(--green-s);color:var(--green)}
+.sb{padding:22px 24px}
+.sb>*:last-child{margin-bottom:0}
+
+/* 路径条 */
+.path{background:#0f172a;color:#fff;border-radius:12px;padding:14px 18px;font-size:15px;margin:14px 0;line-height:2}
+.path .k{color:#f6b394;font-weight:700}
+.path .arr{color:#64748b;margin:0 6px}
+
+/* 提示 */
+.tip{border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;margin:14px 0;border-left:3px solid}
+.tip.warn{border-color:var(--accent);background:var(--accent-s);color:#8a3413}
+.tip.note{border-color:var(--amber);background:var(--amber-s);color:#7c4a09}
+.tip.good{border-color:var(--green);background:var(--green-s);color:#0a5a4a}
+
+/* 话术 */
+.script{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.9;margin:10px 0;position:relative}
+.script .lbl{position:absolute;top:-10px;left:14px;background:#fff;padding:0 8px;font-size:12px;color:var(--ink3);font-weight:700}
+.script q{quotes:"“" "”"}
+
+/* 清单 */
+.ck{list-style:none;padding:0;margin:12px 0 0}
+.ck li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;padding:13px 15px;background:#fafbfc;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;cursor:pointer}
+.ck li input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--green);flex:0 0 auto;cursor:pointer}
+.ck li.done{background:var(--green-s);border-color:#bfe3d8;opacity:.6}
+.ck li.done span{text-decoration:line-through}
+
+/* 表格 */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+th{background:#f8fafc;text-align:left;padding:11px 14px;font-weight:700;color:var(--ink2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+
+/* 官方原图 */
+.off{margin:16px 0 2px;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:12px 10px 11px}
+.off-hd{font-size:12.5px;font-weight:700;color:var(--ink2);margin:0 0 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.off-hd i{font-style:normal;background:var(--blue-s);color:var(--blue);font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700}
+.off-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.off-grid.g3{grid-template-columns:repeat(3,1fr);max-width:860px;margin:0 auto}
+.off-grid figure{margin:0}
+.off-grid img{width:100%;display:block;border-radius:9px;border:1px solid #e2e8f0;background:#fff;aspect-ratio:380/806}
+.off-grid figcaption{font-size:11.5px;line-height:1.5;color:var(--ink3);margin-top:7px}
+.off-grid figcaption b{color:var(--ink2)}
+.off-src{margin:11px 0 0;font-size:11.5px;color:var(--ink3);line-height:1.7}
+.off-src a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.25)}
+.off-src a:hover{border-bottom-color:var(--blue)}
+details.tog{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:0 14px}
+details.tog summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink2);padding:13px 0;list-style:none}
+details.tog summary::-webkit-details-marker{display:none}
+details.tog summary:before{content:"▸";color:var(--accent);margin-right:8px;font-size:12px;display:inline-block;transition:.15s}
+details.tog[open] summary:before{transform:rotate(90deg)}
+details.tog .body{padding-bottom:14px}
+details.tog .body .off{margin-top:0}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);text-align:center}
+
+@media (max-width:760px){
+  h1{font-size:27px}
+  h2{font-size:21px}
+  .assure{grid-template-columns:1fr}
+  .branch{grid-template-columns:1fr}
+  .card{padding:20px 18px}
+  .sh{padding:16px 18px}
+  .sb{padding:18px}
+  .sn{width:44px;height:44px;font-size:19px;border-radius:12px}
+  .sh .t h3{font-size:17px}
+  .ph{width:calc(50% - 7px)}
+  .off{padding:11px 9px}
+  .off-grid,.off-grid.g3{grid-template-columns:repeat(2,1fr);max-width:none;gap:9px}
+  .off-grid figure{display:block}
+  .off-grid img{width:100%;aspect-ratio:380/806;border-radius:8px}
+  .off-grid figcaption{margin-top:5px;font-size:11.5px;line-height:1.5;text-align:center}
+  .off-grid>figure:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 4.5px);margin:0 auto}
+}
+@media print{
+  body{background:#fff}
+  .hero{padding:20px 0;background:#0f172a}
+  .step,.card{break-inside:avoid;box-shadow:none}
+  footer{margin-top:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">体德智训 · 招生老师专用</div>
+    <h1>企微换号<br>你只要做 <em>6 步</em></h1>
+    <p class="sub">你的企业微信当初不是用你自己的名字实名的。这种号迟早会跳人脸，一登不上就谈不了单。现在换掉它，整个流程你只管 6 件事，剩下的公司来做。</p>
+    <div class="assure">
+      <div><b>你不用花钱</b>手机卡公司办，一毛不用掏</div>
+      <div><b>客户不会丢</b>管理员统一转给你，你只管加回来</div>
+      <div><b>拿不准就问</b>招生运营 <i class="fill"></i> 微信同号</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ========== 0 ========== -->
+<section id="check">
+  <h2>先花 1 分钟：你到底要不要做</h2>
+  <p class="lead">打开你的企业微信，跟着点 4 下。看完就知道自己属于哪种。</p>
+
+  <div class="card">
+    <div class="off">
+      <p class="off-hd">企业微信官方原图 <i>照着点，4 步查完</i></p>
+      <div class="off-grid">
+        <figure><img src="{{IMG:reg_flow_1}}" alt="企业微信消息页，左上角三横线被蓝框标注"><figcaption>① 左上角点<b>三横</b></figcaption></figure>
+        <figure><img src="{{IMG:rn_entry_full_2}}" alt="侧边栏底部，点自己的头像"><figcaption>② 点自己的<b>头像</b></figcaption></figure>
+        <figure><img src="{{IMG:rn_entry_full_3}}" alt="个人信息页，姓名这一行有红点"><figcaption>③ 点<b>姓名</b>这一行</figcaption></figure>
+        <figure><img src="{{IMG:rn_entry_full_4}}" alt="姓名页，实名信息一栏"><figcaption>④ 看<b>实名信息</b>是谁</figcaption></figure>
+      </div>
+      <p class="off-src">以上是企业微信官方帮助中心原图，图上的圈号是官方原文编号，按 ①②③④ 的顺序点就行。来源：<a href="https://open.work.weixin.qq.com/help2/pc/14958" target="_blank" rel="noopener">企业微信如何实名认证？</a></p>
+    </div>
+
+    <div class="tip note">第 3 步「姓名」那行带<b>红点</b>，说明这个号还没实名；第 4 步显示的名字<b>不是你</b>，就要往下走。</div>
+
+    <div class="branch">
+      <div class="br ok">
+        <div class="h">✓ 显示的是我自己</div>
+        <p>你不用做任何事。关掉就行。平时记得每天登一下企微，别用多开软件，就不会无端跳人脸。</p>
+      </div>
+      <div class="br no">
+        <div class="h">✗ 不是我的名字 / 显示未实名</div>
+        <p>这个号早晚会跳人脸，一跳就登不上、加不了客户。往下照着 6 步做，做完就彻底解决。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6 步 ========== -->
+<section id="steps">
+  <h2>你的 6 步</h2>
+  <p class="lead">顺序不能乱。每一步都写了「你做多久」「做完看到什么」，看到那个结果再往下走。</p>
+
+  <!-- 1 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">1</div>
+      <div class="t">
+        <h3>找人事要一张新手机卡</h3>
+        <div class="who"><span class="chip c-you">你来做</span><span class="chip c-fast">3 分钟</span>然后等卡到（1&ndash;3 天，这期间你照常谈单）</div>
+      </div>
+    </div>
+    <div class="sb">
+      <p><b>你只需要发一条消息给人事 <i class="fill"></i> ：</b></p>
+      <div class="script"><span class="lbl">直接复制</span>
+        <q>你好，我要做企微换号，需要办一张新的手机卡。要求：没绑过微信、没注册过企业微信的干净号码。办好放前台就行，谢谢。</q>
+      </div>
+      <div class="tip warn">
+        <b>拿到卡先确认一件事：</b>用这个号在自己微信里搜「添加朋友 → 手机联系人」，<b>搜不到</b>才是干净的。
+        如果已经有人用这个号注册过微信，让 HR 换一张，别凑合用——凑合到最后会卡住。
+      </div>
+      <div class="tip good">
+        <b>做完你会看到：</b>一张能正常收短信的新卡，卡在你手上。这期间<b>旧号照常用，客户照常谈，什么都别停</b>。
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">2</div>
+      <div class="t">
+        <h3>用新卡注册微信，实名成你自己</h3>
+        <div class="who"><span class="chip c-you">你来做</span><span class="chip c-fast">10 分钟</span>地基就是这一步，只能填你自己的名字</div>
+      </div>
+    </div>
+    <div class="sb">
+      <p>新手机号注册一个新微信（就当多一个工作号），然后按下面点：</p>
+      <div class="path">
+        <span class="k">我</span><span class="arr">→</span><span class="k">服务</span><span class="arr">→</span><span class="k">钱包</span><span class="arr">→</span><span class="k">身份信息</span><span class="arr">→</span><span class="k">实名认证</span>
+      </div>
+      <p>填<b>你自己的</b>姓名 + 身份证号，绑<b>你自己的</b>银行卡，验证通过就好了。</p>
+
+      <div class="off">
+        <p class="off-hd">微信官方原图 <i>我 → 服务 → 钱包 → 身份信息</i></p>
+        <div class="off-grid g3">
+          <figure><img src="{{IMG:wx_rn_1}}" alt="微信「我」页面，服务这一行被红框标注"><figcaption>① 右下角<b>我</b>，点<b>服务</b></figcaption></figure>
+          <figure><img src="{{IMG:wx_rn_2}}" alt="服务页，钱包图标被红框标注"><figcaption>② 点<b>钱包</b></figcaption></figure>
+          <figure><img src="{{IMG:wx_rn_3}}" alt="钱包页最底部，身份信息被红框标注"><figcaption>③ 拉到底，点<b>身份信息</b></figcaption></figure>
+        </div>
+        <p class="off-src">来源：腾讯客服 · <a href="https://kf.qq.com/faq/230919AZ3AFr2309193aIrmA.html" target="_blank" rel="noopener">微信如何查看实名认证状态</a></p>
+      </div>
+
+      <div class="tip note">
+        最后一屏官方没给图，很简单：点进「身份信息」→ 填<b>你自己的姓名 + 身份证号</b> → 点下一步，跟着提示<b>刷脸</b>（眨眨眼）→ 显示「已实名」就好了。
+      </div>
+
+      <div class="tip warn">
+        <b>这一步千万别图省事。</b>填谁的名字，后面企微就会变成谁的实名。
+        填了别人的身份证，等于把老问题原样复制一遍，白折腾半个月。
+      </div>
+      <p><b>接下来 3&ndash;7 天先别急着加客户。</b>新号刚注册容易被风控，这期间做点正常事：加几个同事、聊聊天、发两条生活朋友圈。
+      每天加客户控制在 <b>5&ndash;10 个</b>，别群发。</p>
+      <div class="tip good">
+        <b>做完你会看到：</b>微信「身份信息」里显示你的名字，后面写着「已实名」。截个图存着，第 4 步要发给管理员。
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">3</div>
+      <div class="t">
+        <h3>注册企微，让管理员拉你进公司</h3>
+        <div class="who"><span class="chip c-you">你来做</span><span class="chip c-fast">10 分钟</span>最后一步要同事或管理员扫个码，很快</div>
+      </div>
+    </div>
+    <div class="sb">
+      <ol>
+        <li>手机装「企业微信」→ 打开 → 勾上左下角小圆圈 → 点 <b>微信登录</b> → 用<b>第 2 步那个新微信</b>授权</li>
+        <li>选上面那个「<b>企业已在用 · 加入企业</b>」，下面「创建企业」<b>别点</b>（那等于你自己新开一家公司）</li>
+        <li>出来一个二维码，两条路随便选一条：<br>
+          <b>① 身边有同事</b>：让他用微信扫一下，当场就进去了<br>
+          <b>② 同事不在身边</b>：把二维码截图发给管理员「<i class="fill"></i>」，让他邀请你</li>
+        <li>进去后如果有校区选择，选自己所在校区，加入</li>
+        <li>进到工作台后看实名：<b>我 → 个人信息 → 姓名 → 实名认证</b>（下一步就做这个）</li>
+      </ol>
+
+      <div class="off">
+        <p class="off-hd">照着点 <i>3 屏走完，就是加进公司</i></p>
+        <div class="off-grid g3">
+          <figure><img src="{{IMG:reg_new_1}}" alt="企业微信登录页，微信登录按钮和左下角协议勾选框"><figcaption>① 勾左下角 → 点<b>微信登录</b><br>用第 2 步那个新微信</figcaption></figure>
+          <figure><img src="{{IMG:reg_new_2}}" alt="提示你的企业是否在使用企业微信，上方是加入企业"><figcaption>② 点<b>企业已在用 · 加入企业</b><br>下面创建企业<b>别点</b></figcaption></figure>
+          <figure><img src="{{IMG:reg_new_3}}" alt="让身边的同事扫码确认身份，加入企业"><figcaption>③ 出二维码 → <b>让同事扫</b><br>或找管理员邀请</figcaption></figure>
+        </div>
+        <p class="off-src">以上是实际操作截图（手机 3 屏走完就进公司了）</p>
+      </div>
+
+      <div class="off">
+        <p class="off-hd">企业微信官方原图 <i>个人实名</i></p>
+        <div class="off-grid">
+          <figure><img src="{{IMG:rn_cn_full_1}}" alt="个人信息页，姓名带红色提示"><figcaption>① 点<b>姓名</b>这一行</figcaption></figure>
+          <figure><img src="{{IMG:rn_cn_full_2}}" alt="姓名页，实名信息未实名"><figcaption>② 看<b>实名信息</b>是谁</figcaption></figure>
+          <figure><img src="{{IMG:rn_cn_full_3}}" alt="实名认证页，输入真实姓名"><figcaption>③ 点<b>实名认证</b>，填真名</figcaption></figure>
+          <figure><img src="{{IMG:rn_cn_full_4}}" alt="实名认证页，姓名+身份证号+下一步"><figcaption>④ 填<b>姓名+身份证</b>→刷脸</figcaption></figure>
+        </div>
+        <p class="off-src">来源：企业微信帮助中心 · <a href="https://open.work.weixin.qq.com/help2/pc/14958" target="_blank" rel="noopener">企业微信如何实名认证？</a></p>
+      </div>
+
+      <details class="tog">
+        <summary>管理员那边是怎么拉你的（你不用操作，知道就行）</summary>
+        <div class="body">
+          <div class="off">
+            <p class="off-hd">企业微信官方原图 <i>管理员邀请成员</i></p>
+            <div class="off-grid">
+              <figure><img src="{{IMG:join_flow_1}}" alt="工作台，管理企业"><figcaption>① 工作台 → <b>管理企业</b></figcaption></figure>
+              <figure><img src="{{IMG:join_flow_2}}" alt="管理企业，成员加入"><figcaption>② 点<b>成员加入</b></figcaption></figure>
+              <figure><img src="{{IMG:join_flow_3}}" alt="成员加入页"><figcaption>③ 选<b>成员加入二维码</b></figcaption></figure>
+              <figure><img src="{{IMG:join_flow_4}}" alt="成员加入二维码"><figcaption>④ 生成二维码发给你扫</figcaption></figure>
+            </div>
+            <p class="off-src">来源：企业微信帮助中心 · <a href="https://open.work.weixin.qq.com/help2/pc/14986" target="_blank" rel="noopener">如何邀请成员加入企业</a>　
+            你要做的就是：把手机号发过去，或者扫他给的二维码。</p>
+          </div>
+        </div>
+      </details>
+      <div class="tip note">
+        <b>为什么要先退出来：</b>你自己点「创建企业」会多出一个企业身份，后面注销旧号的时候会被卡住，还得回来处理。
+        等管理员拉你，最省事。
+      </div>
+      <div class="tip good">
+        <b>做完你会看到：</b>企微里能看到公司通讯录、能打开「客户联系」，实名那一栏是<b>你自己的名字</b>。
+        多数情况会自动同步，不用再刷脸；万一没同步，按页面提示刷一下脸就行。
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">4</div>
+      <div class="t">
+        <h3>把这些发给管理员，等 1 天</h3>
+        <div class="who"><span class="chip c-you">你发消息</span><span class="chip c-co">公司干活</span>你只发消息，客户由后台统一转给你</div>
+      </div>
+    </div>
+    <div class="sb">
+      <p><b>要发的内容（照着填，一次发完）：</b></p>
+      <div class="script"><span class="lbl">直接复制</span>
+        <q>姓名：<i class="fill"></i><br>
+        校区／小组：<i class="fill"></i><br>
+        新手机号：<i class="fill"></i><br>
+        新企微：已加入，实名是本人（附截图）<br>
+        新微信：已实名（附截图）<br>
+        旧号客户大概：<i class="fill"></i>个<br>
+        客户群：<i class="fill"></i>个<br>
+        麻烦帮我转客户和群，谢谢！</q>
+      </div>
+      <p><b>管理员会替你做完这些（你不用管）：</b></p>
+      <div class="tw">
+        <table>
+          <tr><th style="width:46%">他会做</th><th>结果</th></tr>
+          <tr><td>把你旧号的客户转到新号</td><td>24 小时后自动变成你的客户</td></tr>
+          <tr><td>把客户群群主改成新号</td><td>你在群里，旧号自动退出</td></tr>
+          <tr><td>给你开聊天记录存档</td><td>以前跟客户聊的内容，你能在后台上查到</td></tr>
+          <tr><td>给你开芝麻微客的权限</td><td>侧边栏、话术、质检这些能正常用</td></tr>
+          <tr><td>把渠道活码、官网留的电话改成你的新号</td><td>新客户扫码会直接加到你这里</td></tr>
+        </table>
+      </div>
+      <div class="tip warn">
+        <b>24 小时后你要自己查一遍。</b>打开「客户联系」，看客户有没有进来。
+        有客户没转过来的（客户点了拒绝），<b>你主动加一次</b>就行——客户看到的是系统提示，不是你不专业。
+      </div>
+      <div class="tip good">
+        <b>做完你会看到：</b>新号「客户联系」里的客户数，接近你旧号的数量。
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">5</div>
+      <div class="t">
+        <h3>用新号把老客户一个个加回来</h3>
+        <div class="who"><span class="chip c-you">你来做</span><span class="chip c-fast">每天 10 分钟</span>每天 5&ndash;10 个，别一次加太多</div>
+      </div>
+    </div>
+    <div class="sb">
+      <p>系统会帮你转大部分，但总有客户没点通过。这些你自己补：</p>
+      <ol>
+        <li>旧号里翻客户名单，挑<b>最近 30 天聊过的</b>先加（这些最可能成交）</li>
+        <li>新号搜手机号 / 微信号 → 添加 → 备注写清「姓名-体德智训」</li>
+        <li>加完在客户备注里记一句：孩子几年级、想报什么班、上次聊到哪</li>
+      </ol>
+      <div class="tip note"><b>为什么要记：</b>客户的聊天记录不会跟着转过来（这是企微的规则，谁也改不了）。
+      你脑子里的印象 + 一句备注，就是最值钱的东西，别省这 5 秒。</div>
+      <div class="tip good">
+        <b>做完你会看到：</b>新号能正常加到客户、能发资料、能发语音，客户会回你。
+      </div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="step">
+    <div class="sh">
+      <div class="sn">6</div>
+      <div class="t">
+        <h3>跑通一单，7 天后说「可以了」</h3>
+        <div class="who"><span class="chip c-you">你来做</span><span class="chip c-fast">7 天</span>旧号交给公司注销，那 15 天你千万别登</div>
+      </div>
+    </div>
+    <div class="sb">
+      <p><b>先自己验一遍，这 5 件事都能做，就算跑通了：</b></p>
+      <div class="tw">
+        <table>
+          <tr><th style="width:8%">✓</th><th>试一下</th></tr>
+          <tr><td>1</td><td>加 5 个老客户，都能加上</td></tr>
+          <tr><td>2</td><td>发课程资料、报价单、图片，客户都能收到</td></tr>
+          <tr><td>3</td><td>客户扫码加你（走新活码），能加到你这里</td></tr>
+          <tr><td>4</td><td>打一次语音或视频，能通</td></tr>
+          <tr><td>5</td><td>完整聊完一个咨询，从加好友到报价</td></tr>
+        </table>
+      </div>
+      <p>都过了，就发一句给管理员：</p>
+      <div class="script"><span class="lbl">直接复制</span>
+        <q>我新号已经跑通了，可以把我旧号注销了。</q>
+      </div>
+      <div class="tip warn">
+        <b>最重要的一条：旧号注销后有 15 天冷静期，这 15 天里你一次都不能登录旧企微。</b>
+        一旦登了，注销会自动取消，前面白等。这半个月就用新号，旧号当它不存在。
+      </div>
+      <div class="tip good">
+        <b>做完你会看到：</b>旧号从你手机里消失，你手上只剩一个<b>完全属于你自己</b>的企微，以后再也不会因为实名跳人脸。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 话术 ========== -->
+<section id="say">
+  <h2>客户问起来，你就这么说</h2>
+  <p class="lead">换号最怕客户觉得「这人不靠谱了」。提前打一句招呼，基本没人会在意。</p>
+
+  <div class="card">
+    <h3>场景 1：转客户之前，先在旧号私聊一句</h3>
+    <div class="script"><span class="lbl">旧号发给客户</span>
+      <q>张姐，我们公司系统这两天做账号升级，我换了个新的工作号跟您对接。等下您微信会收到一个添加提醒，头像和名字我先发您看，麻烦点一下通过～还是我服务您，不会换人的。</q>
+    </div>
+
+    <h3 style="margin-top:24px">场景 2：客户收到系统提示，来问你「这是谁」</h3>
+    <div class="script"><span class="lbl">直接回</span>
+      <q>就是我刚跟您说的新号，公司统一升级的，您点通过就行，我这边就能继续给您发课表和资料了。</q>
+    </div>
+
+    <h3 style="margin-top:24px">场景 3：客户已经加上了，收个尾</h3>
+    <div class="script"><span class="lbl">新号发</span>
+      <q>加上了张姐，之前咱们聊的孩子的情况我都记着呢，后面有合适的班型我第一时间发您这边。</q>
+    </div>
+
+    <h3 style="margin-top:24px">场景 4：客户群里要换群主</h3>
+    <div class="script"><span class="lbl">群里发一条</span>
+      <q>各位家长好，本群群主还是我（<i class="fill"></i>），公司系统升级后由我继续在群里发课表和答疑，大家不用担心，有问题随时@我。</q>
+    </div>
+
+    <div class="tip note">
+      <b>个别客户就是不通过怎么办？</b>过两天再发一次，或者直接打电话说一句。
+      真不行的，把他的情况记在备注里，让主管知道这个客户掉了——这不是你的问题，但要让公司知道损失在哪。
+    </div>
+  </div>
+</section>
+
+<!-- ========== 卡住 ========== -->
+<section id="help">
+  <h2>卡住了？先看这里</h2>
+  <p class="lead">这几种情况最常见，八成你自己就能解决。解决不了，把报错截图发给管理员。</p>
+
+  <div class="card">
+<div class="tw">
+      <table>
+        <tr><th style="width:38%">你遇到的情况</th><th>怎么办</th></tr>
+        <tr>
+          <td><b>新手机号注册微信，提示已被使用</b></td>
+          <td>说明这张卡不干净，找 HR 换一张。别用「找回账号」硬来。</td>
+        </tr>
+        <tr>
+          <td><b>实名时打不开摄像头 / 老退回上一页</b></td>
+          <td>企微或微信升到最新版 → 手机设置里给相机权限 → 关掉其他用摄像头的 App → 重启手机再试。</td>
+        </tr>
+        <tr>
+          <td><b>提示「同一身份认证的账号超过数量限制」</b></td>
+          <td>你身份证名下已经实名了 5 个企微（可能以前在别的机构留下的）。把这个截图发管理员，他帮你查是哪个。</td>
+        </tr>
+        <tr>
+          <td><b>加客户提示操作频繁 / 被限制</b></td>
+          <td>新号风控期，停一天，之后每天只加 5&ndash;10 个，别群发、别用多开软件。</td>
+        </tr>
+        <tr>
+          <td><b>客户没转过来，客户数少了</b></td>
+          <td>客户点了拒绝。你主动加一次，加的时候备注「体德智训 <i class="fill"></i>老师」。</td>
+        </tr>
+        <tr>
+          <td><b>以前跟客户的聊天记录看不到</b></td>
+          <td>记录不会跟着转（企微的规则）。找管理员在会话存档里查，历史对话都在。</td>
+        </tr>
+        <tr>
+          <td><b>旧号注销到一半，想再登一下看看</b></td>
+          <td><b>千万别登。</b>一登注销就取消了，得从头再来 15 天。</td>
+        </tr>
+      </table>
+    </div>
+    <div class="tip note">
+      <b>实在搞不定：</b>直接找招生运营 <i class="fill"></i> ，把截图发过去，别自己反复试——
+      有些操作（比如注销）试错一次代价很大。
+    </div>
+</section>
+
+<!-- ========== 清单 ========== -->
+<section id="list">
+  <h2>你的打卡清单</h2>
+  <p class="lead">做完一项点一下。全部打完，这事就彻底结束了。</p>
+
+  <div class="card">
+<ul class="ck">
+      <li><input type="checkbox"><span>查过了，我的企微实名<b>不是我自己</b>，需要换号</span></li>
+      <li><input type="checkbox"><span>已找人事办卡，卡到手，确认是干净号码</span></li>
+      <li><input type="checkbox"><span>用新卡注册了微信，实名<b>是我自己</b>（已截图）</span></li>
+      <li><input type="checkbox"><span>注册了企微，管理员已拉我进公司</span></li>
+      <li><input type="checkbox"><span>新企微实名<b>是我自己</b>（已截图）</span></li>
+      <li><input type="checkbox"><span>4 个信息已发给管理员，客户开始转</span></li>
+      <li><input type="checkbox"><span>24 小时后查过，客户大部分转过来了</span></li>
+      <li><input type="checkbox"><span>没转过来的客户，我主动加了一遍</span></li>
+      <li><input type="checkbox"><span>新号的快捷话术已重新建好</span></li>
+      <li><input type="checkbox"><span>试加客户、发资料、发语音、打视频，都正常</span></li>
+      <li><input type="checkbox"><span>完整跑通一个咨询（加好友→报价）</span></li>
+      <li><input type="checkbox"><span>已告诉管理员「可以注销旧号了」，并记住 15 天内不登旧号</span></li>
+    </ul>
+    <div class="tip good" style="margin-bottom:0">
+      <b>全部打完之后：</b>你手上这个企微，是<b>用你自己身份证实名的</b>。
+      换手机、换网络、掉线重登，都只要你自己刷个脸，再也不用找任何人。
+    </div>
+</section>
+
+<footer>
+  体德智训 · 招生团队｜企微换号操作指引（老师版）<br>
+  遇到问题先看「卡住了」，还不行就找招生运营，别自己硬试<br>
+  <span style="opacity:.75">发放前请运营把文中下划线（人事 / 管理员 / 招生运营）填好，再发给老师</span>
+  <p class="off-src" style="text-align:center;margin-top:14px">
+    文中官方原图均取自：腾讯客服 · <a href="https://kf.qq.com/faq/230919AZ3AFr2309193aIrmA.html" target="_blank" rel="noopener">微信如何查看实名认证状态</a>　｜　
+    企业微信帮助中心 · <a href="https://open.work.weixin.qq.com/help2/pc/14958" target="_blank" rel="noopener">实名认证</a> ·
+    <a href="https://open.work.weixin.qq.com/help2/pc/15422" target="_blank" rel="noopener">注册企业微信</a> ·
+    <a href="https://open.work.weixin.qq.com/help2/pc/14986" target="_blank" rel="noopener">邀请成员</a>
+  </p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.ck li').forEach(li=>{
+  const cb = li.querySelector('input');
+  cb.addEventListener('change', ()=> li.classList.toggle('done', cb.checked));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业微信实名异常处置 SOP · 体德智训招生团队</title>
+<style>
+:root{
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --ink-3:#64748b;
+  --line:#e2e8f0;
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --brand:#0f172a;
+  --accent:#e0592a;
+  --accent-soft:#fdf0e9;
+  --green:#0e7c66;
+  --green-soft:#e6f4f0;
+  --amber:#b45309;
+  --amber-soft:#fef6e7;
+  --blue:#1d4ed8;
+  --blue-soft:#eef2ff;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 96px}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(160deg,#0f172a 0%,#16233d 55%,#1b2c4a 100%);
+  color:#fff;padding:56px 0 48px;position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(224,89,42,.35),transparent 65%);
+}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:#f6b394;border:1px solid rgba(246,179,148,.35);
+  padding:5px 12px;border-radius:99px;margin-bottom:20px;
+}
+h1{font-size:38px;line-height:1.25;margin:0 0 14px;letter-spacing:-.02em;font-weight:800}
+h1 span{color:#f6b394}
+.lede{font-size:16px;color:#cbd5e1;max-width:730px;margin:0 0 28px}
+.lede b{color:#fff;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px 16px}
+.stat .n{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:#94a3b8;margin-top:2px}
+
+/* ---------- Nav ---------- */
+nav.toc{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+nav.toc .inner{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:space-between}
+nav.toc a{
+  flex:0 0 auto;padding:12px 8px;font-size:12.5px;color:var(--ink-3);text-decoration:none;
+  border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:-.1px;
+}
+nav.toc a:hover{color:var(--ink);border-bottom-color:var(--line)}
+nav.toc a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+nav.toc::-webkit-scrollbar{height:0}
+
+/* ---------- Section ---------- */
+section{margin-top:56px;scroll-margin-top:64px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-num{
+  font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em;
+  border:1px solid #f2c6b4;background:var(--accent-soft);border-radius:8px;padding:2px 8px;flex:0 0 auto;
+}
+h2{font-size:25px;margin:0;letter-spacing:-.01em;font-weight:800}
+.sec-sub{color:var(--ink-3);font-size:14px;margin:6px 0 24px;padding-left:0}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow)}
+.card + .card{margin-top:16px}
+h3{font-size:17px;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h4{font-size:15px;margin:22px 0 8px;font-weight:700;color:var(--ink)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--ink-3)}
+.small{font-size:13px;color:var(--ink-3);line-height:1.7}
+code{background:#f1f5f9;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#0f172a}
+b,strong{font-weight:700}
+
+/* ---------- 铁律 ---------- */
+.laws{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px}
+.law{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.law .idx{font-size:11px;letter-spacing:.16em;color:#f6b394;font-weight:700}
+.law .t{font-size:16px;font-weight:800;color:#fff;margin:6px 0 8px;line-height:1.4}
+.law .d{font-size:12.5px;color:#94a3b8;line-height:1.65}
+.law:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;background:#fff}
+th{background:#f8fafc;text-align:left;padding:11px 14px;font-weight:700;color:var(--ink-2);
+  border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
+td{padding:11px 14px;border-bottom:1px solid #f1f5f9;vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:99px;font-weight:600;line-height:1.7;white-space:nowrap}
+.t-red{background:var(--accent-soft);color:var(--accent)}
+.t-green{background:var(--green-soft);color:var(--green)}
+.t-blue{background:var(--blue-soft);color:var(--blue)}
+.t-amber{background:var(--amber-soft);color:var(--amber)}
+.t-gray{background:#f1f5f9;color:#475569}
+
+/* ---------- 分流 ---------- */
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff;position:relative}
+.fcard .badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:6px;display:inline-block}
+.fcard h4{margin:10px 0 6px;font-size:15px}
+.fcard p{font-size:13px;color:var(--ink-3);margin:0}
+.fcard.a{border-top:3px solid var(--green)} .fcard.a .badge{background:var(--green-soft);color:var(--green)}
+.fcard.b{border-top:3px solid var(--accent)} .fcard.b .badge{background:var(--accent-soft);color:var(--accent)}
+.fcard.c{border-top:3px solid var(--blue)} .fcard.c .badge{background:var(--blue-soft);color:var(--blue)}
+
+/* ---------- 步骤 ---------- */
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.step-head{display:flex;gap:16px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid #f1f5f9;background:#fcfdfe}
+.step-no{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+}
+.step-head .meta{flex:1;min-width:0}
+.step-head h3{margin:0 0 4px;font-size:16.5px}
+.step-head .who{font-size:12.5px;color:var(--ink-3);display:flex;gap:14px;flex-wrap:wrap}
+.step-head .who i{font-style:normal;color:var(--ink-2);font-weight:600}
+.step-body{padding:20px 24px 22px}
+.step-body > *:last-child{margin-bottom:0}
+
+.ck{list-style:none;padding:0;margin:14px 0 0}
+.ck li{
+  display:flex;gap:10px;align-items:flex-start;font-size:13.5px;padding:9px 12px;
+  background:#fafbfc;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;cursor:pointer;
+  transition:.15s;
+}
+.ck li:hover{background:#f4f7fa}
+.ck li input{margin:3px 0 0;accent-color:var(--green);width:15px;height:15px;flex:0 0 auto;cursor:pointer}
+.ck li.done{opacity:.55;background:var(--green-soft);border-color:#bfe3d8}
+.ck li.done span{text-decoration:line-through}
+
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:#7c4a09;margin:14px 0}
+.note b{color:#5d3707}
+.warn{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:#8a3413;margin:14px 0}
+.warn b{color:#6f2a10}
+.ok{border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:#0a5a4a;margin:14px 0}
+
+/* ---------- 截图 ---------- */
+figure{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}
+figcaption{
+  font-size:12px;color:var(--ink-3);padding:9px 14px;background:#fafbfc;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+figcaption a{color:var(--blue);text-decoration:none;white-space:nowrap}
+figcaption a:hover{text-decoration:underline}
+
+/* ---------- 时间轴 ---------- */
+.tl{position:relative;margin:18px 0 0;padding-left:26px}
+.tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#e2e8f0,#cbd5e1)}
+.tl .item{position:relative;padding-bottom:18px}
+.tl .item:before{
+  content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--ink);
+}
+.tl .item.hot:before{border-color:var(--accent)}
+.tl .d{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.tl .t{font-weight:700;font-size:14.5px;margin:1px 0 2px}
+.tl .x{font-size:13px;color:var(--ink-3)}
+
+/* ---------- 图例 ---------- */
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* ---------- 引用依据 ---------- */
+.refs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.ref{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:#fff;font-size:13px}
+.ref b{display:block;font-size:13.5px;margin-bottom:3px}
+.ref a{color:var(--blue);text-decoration:none;font-size:12px;word-break:break-all}
+.ref a:hover{text-decoration:underline}
+
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:860px){
+  h1{font-size:28px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .laws,.flow3,.refs{grid-template-columns:1fr}
+  .wrap{padding:0 16px 64px}
+  .card{padding:20px 16px}
+  .step-head,.step-body{padding:16px}
+  h2{font-size:21px}
+  table{min-width:0;font-size:12.5px}
+  th,td{padding:9px 10px}
+  th{font-size:12px}
+  .laws,.refs,.stats{gap:10px}
+  .tl{padding-left:22px}
+  figcaption{flex-direction:column;align-items:flex-start;gap:4px}
+}
+@media print{
+  nav.toc{display:none}
+  .hero{padding:24px 0}
+  section{break-inside:avoid}
+  .step{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">体德智训 · 招生团队账号整改手册 v1.0</div>
+    <h1>企业微信<span>"实名不是本人"</span><br>处置 SOP</h1>
+    <p class="lede">
+      企微规则收紧后，账号实名与使用人不一致会不断触发<b>人脸核验</b>，而核验只能由原实名人完成。
+      本手册给出一条<b>不依赖离职员工、可批量复制到各校区</b>的处置路径：换号重建 + 客户资产平移。
+    </p>
+    <div class="stats">
+      <div class="stat"><div class="n">2 例</div><div class="l">已发生人脸卡死</div></div>
+      <div class="stat"><div class="n">22 人</div><div class="l">5 组招生团队</div></div>
+      <div class="stat"><div class="n">8 步</div><div class="l">标准处置流程</div></div>
+      <div class="stat"><div class="n">约 14 天</div><div class="l">单人全流程周期</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#why" class="on">一、问题本质</a>
+    <a href="#judge">二、先分清你是哪种</a>
+    <a href="#flow">三、全流程图</a>
+    <a href="#steps">四、分步操作</a>
+    <a href="#migrate">五、客户资产迁移</a>
+    <a href="#plan">六、排期建议</a>
+    <a href="#redline">七、红线与合规</a>
+    <a href="#faq">八、报错速查</a>
+    <a href="#check">九、验收清单</a>
+    <a href="#ref">十、官方依据</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="why">
+  <div class="sec-head"><span class="sec-num">01</span><h2>问题本质：不是登录故障，是账号资产被冻结</h2></div>
+  <p class="sec-sub">先把这件事定性，才能说服团队按流程执行，而不是每次"找人刷个脸"糊过去。</p>
+
+  <div class="card">
+    <h3>为什么会突然要人脸</h3>
+    <p>企微近一年在收紧实名与登录风控。以下场景都会触发活体核验，且核验人<strong>必须是当初实名的那个人</strong>：</p>
+    <div class="tw">
+      <table>
+        <tr><th style="width:26%">触发场景</th><th>机制</th><th style="width:22%">可否规避</th></tr>
+        <tr><td><b>换设备 / 异地登录</b></td><td>新设备首次登录取证，要求实名人刷脸</td><td><span class="tag t-gray">只能减少频次</span></td></tr>
+        <tr><td><b>长时间不活跃</b></td><td>账号安全保护，重新登录触发核验</td><td><span class="tag t-green">每天登录可缓解</span></td></tr>
+        <tr><td><b>新注册账号风控期</b></td><td>新号前 1&ndash;4 周敏感度最高</td><td><span class="tag t-green">养号期后自然降低</span></td></tr>
+        <tr><td><b>外挂 / 多开 / 聚合客户端</b></td><td>平台批量清理，强制下线后回登需真人刷脸</td><td><span class="tag t-red">必须停用</span></td></tr>
+        <tr><td><b>被投诉 / 敏感业务</b></td><td>账号进入高风险池</td><td><span class="tag t-gray">规范话术</span></td></tr>
+      </table>
+    </div>
+    <p class="small">注：除"实名不可修改"为官方明确规则外，触发场景属于行业实践归纳，非官方口径，仅用于内部培训解释。</p>
+
+    <h4>为什么不能再靠"找离职员工刷脸"</h4>
+    <div class="tw">
+      <table>
+        <tr><th style="width:30%">现状</th><th>真实后果</th></tr>
+        <tr><td>离职员工需本人到场刷脸</td><td>人已离开广州/已换号/不愿配合，<b>账号等于报废</b>，客户和聊天记录全部卡在旧号里</td></tr>
+        <tr><td>实名人仍是前员工</td><td>对方可随时人脸登回，<b>客户资源与聊天记录不受公司控制</b></td></tr>
+        <tr><td>每次掉线都临时找人</td><td>招生旺季断单，咨询响应断档，<b>询单流失无法归因</b></td></tr>
+        <tr><td>账号反复异常</td><td>加外部联系人、群发、朋友圈等功能被限制，<b>获客链路直接断</b></td></tr>
+      </table>
+    </div>
+    <div class="warn">
+      <b>核心结论：</b>实名一旦不是本人，这个账号就<strong>没有"修好"的可能</strong>。唯一的解是——新开一个本人实名的账号，把客户资产平移过去，然后让旧号退役。本手册就是这条路径的标准动作。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>三条官方铁律（决定了流程只能这么走）</h3>
+    <p>这不是经验，是企微帮助中心的原文。所有后续步骤都由这三条推导出来。</p>
+
+    <div class="laws">
+      <div class="law">
+        <div class="idx">RULE 01</div>
+        <div class="t">实名不可修改、不可解绑</div>
+        <div class="d">已完成实名的账号，仅在员工本人改名的情况下才支持变更。想"换成自己的实名"这条路不存在。</div>
+      </div>
+      <div class="law">
+        <div class="idx">RULE 02</div>
+        <div class="t">一个身份证最多实名 5 个企微</div>
+        <div class="d">超过会提示"同一身份认证的账号超过数量限制"。开新号前必须先查本人占用名额。</div>
+      </div>
+      <div class="law">
+        <div class="idx">RULE 03</div>
+        <div class="t">换绑微信要求实名一致</div>
+        <div class="d">新微信实名必须与企微实名相同。旧号是前员工实名，就无法换成老师本人的微信。</div>
+      </div>
+    </div>
+
+    <figure>
+      <img src="{{IMG:rn_change_c}}" alt="企微官方：已完成实名认证的账号仅在本人改名情况下才支持">
+      <figcaption><span>官方原文：实名认证信息不可修改 / 注销 / 解绑</span><a href="https://open.work.weixin.qq.com/help2/pc/cat?doc_id=14958" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+
+    <figure>
+      <img src="{{IMG:sw_cond_c}}" alt="企微官方：换绑微信的三个条件">
+      <figcaption><span>官方原文：换绑的新微信需实名，且与企微实名一致（不一致直接报错）</span><a href="https://open.work.weixin.qq.com/help2/pc/17108" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+
+    <div class="ok">
+      <b>推论：</b>旧账号（前员工实名）无法换绑、无法改实名 → 只能<b>新建本人实名的账号</b>；旧账号唯一的正确处理方式是<b>把客户迁走，然后注销退役</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="judge">
+  <div class="sec-head"><span class="sec-num">02</span><h2>先分清你属于哪一种</h2></div>
+  <p class="sec-sub">22 个人不要一上来全部换号。先分三类，只有 B 类才走完整流程。</p>
+
+  <div class="flow3">
+    <div class="fcard a">
+      <span class="badge">A 类 · 健康</span>
+      <h4>企微实名 = 本人</h4>
+      <p>不做任何操作，只登记信息。提醒：每天登录一次、别用外挂多开，避免无谓触发核验。</p>
+    </div>
+    <div class="fcard b">
+      <span class="badge">B 类 · 换号</span>
+      <h4>实名是他人（在职/离职）</h4>
+      <p>本手册主线。走 8 步流程：办卡 → 新微信 → 新企微 → 资产迁移 → 旧号退役。</p>
+    </div>
+    <div class="fcard c">
+      <span class="badge">C 类 · 补实名</span>
+      <h4>尚未实名</h4>
+      <p>最轻，30 分钟搞定：企微「我 → 个人信息 → 姓名 → 实名认证」走活体认证即可。</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>怎么查自己的企微实名到底是谁</h3>
+    <ol>
+      <li>打开企业微信 App → 消息页左上角 <code>≡</code> → 点头像</li>
+      <li>进入 <code>个人信息</code> → 点 <code>姓名</code></li>
+      <li>进入 <code>实名认证</code>，页面会显示已实名的姓名与证件信息</li>
+      <li>对照本人身份证：<b>不是自己 → B 类</b>；显示"未实名" → C 类</li>
+    </ol>
+    <p class="small">管理员侧可在管理后台「通讯录 → 成员详情」核对实名状态，用于批量盘点。截图存档，作为台账依据。</p>
+
+    <figure>
+      <img src="{{IMG:rn_entry_c}}" alt="企微官方：实名入口路径">
+      <figcaption><span>官方实名入口图示：消息页左上角 ≡ → 头像 → 个人信息 → 姓名 → 实名认证</span><a href="https://open.work.weixin.qq.com/help2/pc/cat?doc_id=14958" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>盘点台账：一张表管住 22 个人</h3>
+    <p>建议由招生运营统一维护，字段如下（可按此建表）：</p>
+    <div class="tw">
+      <table>
+        <tr><th>分组</th><th>字段</th><th>用途</th></tr>
+        <tr><td><b>身份</b></td><td>姓名 / 校区 / 小组 / 直属主管</td><td>找人、排期、责任到人</td></tr>
+        <tr><td><b>现状</b></td><td>企微 userid / 企微绑定手机号 / 企微实名姓名 / 是否本人 / 风险等级</td><td>定级：B1 已卡死、B2 随时会卡</td></tr>
+        <tr><td><b>重建</b></td><td>新手机号 / 新微信实名 / 新企微 userid / 建号日期</td><td>防重复办卡、防实名超 5 个</td></tr>
+        <tr><td><b>迁移</b></td><td>客户总数 / 已迁移数 / 迁移失败数 / 客户群数 / 活码是否切换</td><td>验收核心指标</td></tr>
+        <tr><td><b>退役</b></td><td>旧号注销提交日 / 冷静期到期日 / 旧微信回绑日</td><td>盯 15 天冷静期，别半途登录中断</td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <b>定级规则：</b>已经被要求人脸、当前登不上的，标 <b>B1（最高优先，当天处理）</b>；实名是他人但还能正常用的，标 <b>B2（按排期处理，别等它掉线）</b>。B1 必须先解决"能不能登进去"，再谈迁移。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="flow">
+  <div class="sec-head"><span class="sec-num">03</span><h2>全流程一张图</h2></div>
+  <p class="sec-sub">八个阶段，两条并行线：老师本人办的部分，和管理员/人事办的部分。</p>
+
+  <div class="card">
+    <div class="tw" style="border:none;margin:0">
+      <table style="min-width:640px">
+        <tr>
+          <th style="width:8%">步</th><th style="width:30%">动作</th><th style="width:18%">谁来做</th><th style="width:14%">耗时</th><th>产出物</th>
+        </tr>
+        <tr><td><b>0</b></td><td>盘点实名、定级、建台账</td><td><span class="tag t-blue">招生运营</span></td><td>0.5 天</td><td>人员台账 + B1/B2 名单</td></tr>
+        <tr><td><b>1</b></td><td>人事办理新手机卡</td><td><span class="tag t-amber">人事</span></td><td>1&ndash;3 天</td><td>专卡 + 卡号登记</td></tr>
+        <tr><td><b>2</b></td><td>新微信注册 + 本人实名</td><td><span class="tag t-green">老师本人</span></td><td>0.5 天</td><td>已实名的新微信</td></tr>
+        <tr><td><b>3</b></td><td>新企微注册 → 加入企业 → 实名</td><td><span class="tag t-green">老师</span> + <span class="tag t-blue">管理员</span></td><td>0.5 天</td><td>本人实名的企微账号</td></tr>
+        <tr><td><b>4</b></td><td>客户 / 群 / 话术 / 存档 / 留资 / 活码 六项平移</td><td><span class="tag t-blue">管理员</span> + <span class="tag t-green">老师</span></td><td>1 天（继承 24h 生效）</td><td>迁移完成清单</td></tr>
+        <tr><td><b>5</b></td><td>双号并行验证（试加、试报价、试发资料）</td><td><span class="tag t-green">老师</span></td><td>3&ndash;7 天</td><td>新号可正常谈单</td></tr>
+        <tr><td><b>6</b></td><td>旧号提交注销（15 天冷静期）</td><td><span class="tag t-green">老师</span></td><td>15 天</td><td>旧号退役、实名释放</td></tr>
+        <tr><td><b>7</b></td><td>旧微信号回绑新企微（可选）</td><td><span class="tag t-green">老师</span></td><td>0.5 天</td><td>老客户仍可加旧微信</td></tr>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--green)"></i>老师本人操作</span>
+      <span><i style="background:var(--blue)"></i>管理员 / 运营</span>
+      <span><i style="background:var(--amber)"></i>人事</span>
+    </div>
+    <div class="warn">
+      <b>关键节奏：</b>第 3 步完成到第 6 步注销之间，<strong>旧号必须继续用来谈单，不要提前停用</strong>。整条链路里最怕的不是慢，而是"新号还没跑通、旧号先被注销"，那客户就真的丢了。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>先把三个号码、两个微信、两个企微的关系理清</h3>
+    <p>这是最容易出错的地方。先看这张关系图，再动手。</p>
+    <svg viewBox="0 0 1000 420" style="width:100%;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#94a3b8"/>
+        </marker>
+        <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+          <path d="M0,0 L9,4.5 L0,9 z" fill="#e0592a"/>
+        </marker>
+      </defs>
+
+      <!-- 左：现状 -->
+      <text x="30" y="32" font-size="14" font-weight="700" fill="#e0592a">现状（待清理）</text>
+      <rect x="30" y="50" width="250" height="330" rx="14" fill="#fdf0e9" stroke="#f2c6b4"/>
+      <rect x="52" y="76" width="206" height="54" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="68" y="98" font-size="13" font-weight="700" fill="#0f172a">旧企微账号</text>
+      <text x="68" y="117" font-size="11.5" fill="#64748b">实名：前员工 / 他人</text>
+
+      <rect x="52" y="146" width="206" height="54" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="68" y="168" font-size="13" font-weight="700" fill="#0f172a">旧微信</text>
+      <text x="68" y="187" font-size="11.5" fill="#64748b">实名：老师本人（多为本人）</text>
+
+      <rect x="52" y="216" width="206" height="54" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="68" y="238" font-size="13" font-weight="700" fill="#0f172a">旧手机号</text>
+      <text x="68" y="257" font-size="11.5" fill="#64748b">前员工号 / 公司号 / 本人号</text>
+
+      <rect x="52" y="286" width="206" height="72" rx="10" fill="#fff" stroke="#e0592a" stroke-dasharray="4 3"/>
+      <text x="68" y="308" font-size="12" font-weight="700" fill="#8a3413">⚠ 客户 300+ / 群 20+</text>
+      <text x="68" y="326" font-size="11.5" fill="#8a3413">聊天记录、标签、话术</text>
+      <text x="68" y="343" font-size="11.5" fill="#8a3413">全部锁在这个号里</text>
+
+      <!-- 中：链路 -->
+      <path d="M280 103 L 400 103" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <text x="296" y="94" font-size="11" fill="#64748b">改实名 / 换绑 ✗</text>
+
+      <!-- 右：目标 -->
+      <text x="410" y="32" font-size="14" font-weight="700" fill="#0e7c66">目标状态（本人实名）</text>
+      <rect x="410" y="50" width="270" height="330" rx="14" fill="#e6f4f0" stroke="#bfe3d8"/>
+
+      <rect x="432" y="70" width="226" height="54" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="448" y="92" font-size="13" font-weight="700" fill="#0f172a">新手机卡（人事办）</text>
+      <text x="448" y="111" font-size="11.5" fill="#64748b">未绑任何微信 / 企微</text>
+
+      <path d="M545 124 L 545 146" stroke="#0e7c66" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <rect x="432" y="150" width="226" height="54" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="448" y="172" font-size="13" font-weight="700" fill="#0f172a">新微信 + 本人实名</text>
+      <text x="448" y="191" font-size="11.5" fill="#64748b">姓名/证件 = 老师本人</text>
+
+      <path d="M545 204 L 545 226" stroke="#0e7c66" stroke-width="1.6" marker-end="url(#ar)"/>
+
+      <rect x="432" y="230" width="226" height="54" rx="10" fill="#fff" stroke="#0e7c66" stroke-width="1.6"/>
+      <text x="448" y="252" font-size="13" font-weight="700" fill="#0f172a">新企微 + 同一实名</text>
+      <text x="448" y="271" font-size="11.5" fill="#0e7c66">✔ 实名一致，自动同步</text>
+
+      <rect x="432" y="300" width="226" height="58" rx="10" fill="#fff" stroke="#e2e8f0"/>
+      <text x="448" y="322" font-size="12.5" font-weight="700" fill="#0f172a">配置：客户权限 / 存档席位</text>
+      <text x="448" y="340" font-size="11.5" fill="#64748b">话术 / 芝麻微客 / 活码</text>
+
+      <!-- 迁移箭头 -->
+      <path d="M258 322 C 330 322, 350 380, 430 380" stroke="#e0592a" stroke-width="2" fill="none" marker-end="url(#arR)"/>
+      <text x="300" y="402" font-size="11.5" font-weight="700" fill="#e0592a">在职继承：客户 + 客户群平移（24h 生效）</text>
+
+      <!-- 右侧说明 -->
+      <text x="710" y="70" font-size="13" font-weight="700" fill="#0f172a">顺序不能反</text>
+      <text x="710" y="94" font-size="12" fill="#475569">1. 新号先能正常谈单</text>
+      <text x="710" y="114" font-size="12" fill="#475569">2. 再迁客户、迁群</text>
+      <text x="710" y="134" font-size="12" fill="#475569">3. 最后才注销旧号</text>
+      <text x="710" y="164" font-size="12" fill="#b45309">旧号一注销就不可逆，</text>
+      <text x="710" y="184" font-size="12" fill="#b45309">客户群也无法恢复。</text>
+      <text x="710" y="220" font-size="13" font-weight="700" fill="#0f172a">旧微信能复用</text>
+      <text x="710" y="244" font-size="12" fill="#475569">旧企微注销后微信释放，</text>
+      <text x="710" y="264" font-size="12" fill="#475569">可回绑到新企微，</text>
+      <text x="710" y="284" font-size="12" fill="#475569">老客户继续加旧微信。</text>
+      <text x="710" y="312" font-size="11.5" fill="#b45309">前提：新企微注册满 7 天</text>
+      <text x="710" y="330" font-size="11.5" fill="#b45309">（30 天内限换绑 1 次）</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="steps">
+  <div class="sec-head"><span class="sec-num">04</span><h2>分步操作</h2></div>
+  <p class="sec-sub">每一步都给了操作路径、卡点和检查项。照着做，不用再问人。</p>
+
+  <!-- Step 1 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">1</div>
+      <div class="meta">
+        <h3>人事办一张"干净"的新手机卡</h3>
+        <div class="who"><span>责任人：<i>人事</i></span><span>耗时：<i>1&ndash;3 天</i></span><span>前置：<i>台账已建</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>给老师一个<strong>从未绑定过任何微信、从未注册过企微</strong>的手机号，用来承载全新的账号链路。</p>
+      <h4>办卡硬性要求</h4>
+      <div class="tw">
+        <table>
+          <tr><th style="width:32%">要求</th><th>原因</th></tr>
+          <tr><td><b>号码未绑定个人微信</b></td><td>手机号一旦绑了别的微信，新微信就注册不了，或后续换绑被占用</td></tr>
+          <tr><td><b>号码未注册过企业微信</b></td><td>否则新企微注册时提示"该手机号已注册"，卡在第一步</td></tr>
+          <tr><td><b>号码未绑定银行卡 / 支付</b></td><td>避免微信实名时出现身份冲突，实名环节必须干净</td></tr>
+          <tr><td><b>可长期持有、能收短信</b></td><td>手机号是账号找回的唯一凭证，短期的流量卡/物联网卡不行</td></tr>
+          <tr><td><b>卡号登记在册</b></td><td>号码 → 使用人 → 启用日 → 停用回收日，必须留痕</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <b>号码的实名是谁不重要，但不能共用。</b>运营商侧实名可以是公司经办人（企业批量办卡常见做法），
+        因为企微/微信认的是<b>证件实名</b>，与手机号归属无关。但一个号码只能对应一个老师，不要一张卡给多人轮流用。
+      </div>
+      <div class="warn">
+        <b>必须同步做的一件事：</b>如果旧企微用的就是<b>老师本人身份证办的手机号</b>，那这个号被旧账号占着。
+        处理办法：旧企微「设置 → 账号与安全 → 手机号」把手机号换成公司公用号（或前员工号），把老师本人号释放出来，
+        避免以后回绑、找回时冲突。这一步不做，第 7 步会卡住。
+      </div>
+      <ul class="ck">
+        <li><input type="checkbox"><span>新卡已激活，能正常收发短信</span></li>
+        <li><input type="checkbox"><span>用该号在微信「添加朋友 → 手机联系人」验证：搜不到已注册微信</span></li>
+        <li><input type="checkbox"><span>用该号尝试登录企微，提示"未注册"而非直接进入旧账号</span></li>
+        <li><input type="checkbox"><span>号码已录入台账，标注使用人与启用日期</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">2</div>
+      <div class="meta">
+        <h3>用新号注册微信，并完成本人实名</h3>
+        <div class="who"><span>责任人：<i>老师本人</i></span><span>耗时：<i>0.5 天</i></span><span>关键：<i>实名必须本人</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>拿到一个<strong>实名信息 = 老师本人身份证</strong>的微信。这是整条链路的地基——后面企微的实名会直接从这里同步。</p>
+      <h4>操作路径</h4>
+      <ol>
+        <li>新手机装微信 → 用新卡注册 → 设置昵称（建议「姓名-体德智训」，便于客户识别）</li>
+        <li>微信 → <code>我 → 服务 → 钱包 → 身份信息 → 实名认证</code></li>
+        <li>填写<b>老师本人</b>姓名 + 身份证号，绑定本人银行卡完成验证</li>
+        <li>实名成功后截图存档（用于台账与后续核验）</li>
+      </ol>
+      <div class="warn">
+        <b>这一步绝对不能凑合：</b>微信实名填了谁，企微实名大概率就同步成谁。
+        如果为了省事用了别人的身份证，等于把老问题原样复制一遍，白折腾。
+      </div>
+      <h4>养号 3&ndash;7 天，别急着加客户</h4>
+      <p>新注册的微信号 + 新企微账号处于风控敏感期，一上来就批量加人、群发，极易被限制甚至封号。建议：</p>
+      <ul>
+        <li>正常聊天、加几位同事、发 2&ndash;3 条生活朋友圈</li>
+        <li>绑定银行卡、开通零钱（提高账号权重）</li>
+        <li>不做群发、不批量加好友、不用任何多开/外挂工具</li>
+      </ul>
+      <ul class="ck">
+        <li><input type="checkbox"><span>微信实名页显示的姓名 = 老师本人</span></li>
+        <li><input type="checkbox"><span>已绑定本人银行卡，零钱可正常使用</span></li>
+        <li><input type="checkbox"><span>实名页面已截图，存入台账</span></li>
+        <li><input type="checkbox"><span>已告知老师：养号期内不做营销动作</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">3</div>
+      <div class="meta">
+        <h3>注册企微 → 加入企业 → 完成实名</h3>
+        <div class="who"><span>责任人：<i>老师 + 管理员</i></span><span>耗时：<i>0.5 天</i></span><span>关键：<i>实名必须同步成本人</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>得到一个<strong>企微实名为老师本人</strong>的新账号，并正式进入体德智训的通讯录。</p>
+      <h4>老师侧</h4>
+      <ol>
+        <li>手机装企业微信 → 选择 <code>微信登录</code>，用<b>第 2 步的新微信</b>授权</li>
+        <li>若提示无企业，先跳过"创建企业"，等管理员邀请（不要自己建企业，会多出一个企业身份，影响后续注销旧号）</li>
+        <li>收到管理员邀请后点击加入，选择加入「体德智训」对应校区部门</li>
+        <li>进入 <code>我 → 个人信息 → 姓名 → 实名认证</code>，确认实名显示为<b>本人</b></li>
+      </ol>
+      <div class="ok">
+        <b>好消息：</b>官方说明"如果微信已实名，绑定微信后<b>有可能自动同步实名信息</b>"。所以多数情况下进企微就自动是本人实名，不用再刷脸。以实际显示为准，未同步就手动走活体认证。
+      </div>
+      <h4>管理员侧（同步做，别等）</h4>
+      <div class="tw">
+        <table>
+          <tr><th style="width:34%">配置项</th><th>路径</th></tr>
+          <tr><td>添加成员 / 设部门</td><td>管理后台 → 通讯录 → 添加成员（用新手机号邀请）</td></tr>
+          <tr><td>客户联系权限</td><td>管理后台 → 客户与上下游 → 客户联系 → 权限配置，把新号加入可使用范围</td></tr>
+          <tr><td>外部联系人上限</td><td>客户联系 → 权限配置，确认该成员客户数上限够用</td></tr>
+          <tr><td>会话存档范围</td><td>管理后台 → 管理工具 → 会话内容存档 → 存档成员范围，勾选新号</td></tr>
+          <tr><td>芝麻微客席位</td><td>芝麻微客后台 → 员工/席位管理 → 给新号绑定席位与数据权限</td></tr>
+        </table>
+      </div>
+      <div class="warn">
+        <b>先查名额再实名：</b>同一身份证最多实名 5 个企微。老师如果此前在别家公司实名过企微，可能已经占满。
+        提示"同一身份认证的账号超过数量限制"时，只能先注销不用的旧账号（<b>不可逆</b>），务必先确认再操作。
+      </div>
+      <figure>
+        <img src="{{IMG:rn_limit_c}}" alt="企微官方：同一身份证实名5个账号的上限说明">
+        <figcaption><span>官方原文：同一身份手动认证的账号不能超过 5 个</span><a href="https://open.work.weixin.qq.com/help2/pc/cat?doc_id=14958" target="_blank">帮助中心 →</a></figcaption>
+      </figure>
+      <ul class="ck">
+        <li><input type="checkbox"><span>新企微实名页显示 = 老师本人</span></li>
+        <li><input type="checkbox"><span>已加入正确校区部门，通讯录可见</span></li>
+        <li><input type="checkbox"><span>已具备客户联系权限（能打开"客户联系"应用）</span></li>
+        <li><input type="checkbox"><span>已加入会话存档成员范围</span></li>
+        <li><input type="checkbox"><span>芝麻微客席位已绑定，后台能看到该员工</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">4</div>
+      <div class="meta">
+        <h3>六项资产平移（最容易掉客户的一步）</h3>
+        <div class="who"><span>责任人：<i>管理员 + 老师</i></span><span>耗时：<i>1 天，继承 24h 生效</i></span><span>详见：<i>第五章</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>把旧号上的"能带走的"和"带不走的"都处理干净，让老师在新号上能像原来一样谈单。</p>
+      <div class="tw">
+        <table>
+          <tr><th style="width:6%">#</th><th style="width:20%">资产</th><th style="width:36%">怎么迁</th><th>注意</th></tr>
+          <tr>
+            <td><b>1</b></td><td><b>客户（单聊）</b></td>
+            <td>管理后台 → 客户与上下游 → 客户联系 → <b>在职继承</b>，选旧号客户 → 接替人选新号</td>
+            <td>24h 后自动成为联系人；客户可拒绝；每客户 90 天最多转 2 次</td>
+          </tr>
+          <tr>
+            <td><b>2</b></td><td><b>客户群</b></td>
+            <td>同上，在职继承里一并勾选客户群</td>
+            <td>群主自动变更为新号，旧号<b>自动退群</b>；注销<b>不支持</b>迁群，必须走这步</td>
+          </tr>
+          <tr>
+            <td><b>3</b></td><td><b>聊天记录</b></td>
+            <td><b>迁不了。</b>靠会话存档（芝麻微客）留存，新号在芝麻后台查历史会话</td>
+            <td>官方明确"在职继承暂不支持继承聊天记录"</td>
+          </tr>
+          <tr>
+            <td><b>4</b></td><td><b>快捷话术</b></td>
+            <td>账号级配置，无法跨号迁移：提前把常用话术导出成表格，在新号重建「快捷回复」</td>
+            <td>建议做成团队统一话术库，下次换号直接复用</td>
+          </tr>
+          <tr>
+            <td><b>5</b></td><td><b>芝麻微客席位 / 权限</b></td>
+            <td>后台给新号绑席位、配数据权限、客户分配、质检规则归属</td>
+            <td>旧号席位在注销后再回收，别提前断</td>
+          </tr>
+          <tr>
+            <td><b>6</b></td><td><b>前端留资 / 活码</b></td>
+            <td>官网、落地页、表单、抖音/点评/小红书留的手机号与微信号；<b>渠道活码的接待成员</b>改为新号</td>
+            <td>最易漏项：活码不切，新客户还在往旧号加</td>
+          </tr>
+        </table>
+      </div>
+      <div class="warn">
+        <b>第 6 项是隐藏杀手。</b>老师个人被换了号，但客户扫码进的还是旧活码，结果新客户全进了旧号——迁移等于白做。
+        必须让运营对照"渠道活码清单"逐个改接待成员，改完用手机实扫验证。
+      </div>
+      <ul class="ck">
+        <li><input type="checkbox"><span>在职继承已提交，客户数 / 客户群数已记录</span></li>
+        <li><input type="checkbox"><span>24h 后核对接替结果，转接失败名单已列出</span></li>
+        <li><input type="checkbox"><span>会话存档已确认能查到历史会话</span></li>
+        <li><input type="checkbox"><span>快捷回复已在新建好（按旧号导出清单核对）</span></li>
+        <li><input type="checkbox"><span>芝麻微客席位、权限、客户分配已完成</span></li>
+        <li><input type="checkbox"><span>前端留资手机号/微信号已改</span></li>
+        <li><input type="checkbox"><span>渠道活码接待成员已改，并实扫验证</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">5</div>
+      <div class="meta">
+        <h3>双号并行期：验证新号能真正谈单</h3>
+        <div class="who"><span>责任人：<i>老师 + 主管</i></span><span>耗时：<i>3&ndash;7 天</i></span><span>原则：<i>旧号不停用</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>确认新号在真实业务场景里完全可用，再让旧号退役。</p>
+      <h4>七天验证动作（建议按天打勾）</h4>
+      <div class="tw">
+        <table>
+          <tr><th style="width:14%">时间</th><th>验证内容</th><th style="width:24%">通过标准</th></tr>
+          <tr><td>D+1</td><td>新号主动添加 5 位老客户微信</td><td>全部添加成功，无风控提示</td></tr>
+          <tr><td>D+2</td><td>发课程资料、报价单、图片</td><td>客户可正常接收，无拦截</td></tr>
+          <tr><td>D+3</td><td>企微加 5 位新客户（走新活码）</td><td>能加到，客户侧显示企业简称</td></tr>
+          <tr><td>D+4</td><td>发起一次语音/视频通话</td><td>通话正常，无权限限制</td></tr>
+          <tr><td>D+5</td><td>发一条客户朋友圈 / 群发（小范围）</td><td>可见、不被限流</td></tr>
+          <tr><td>D+6</td><td>主管在后台抽查会话存档</td><td>新号会话能正常入库</td></tr>
+          <tr><td>D+7</td><td>完整跑一单咨询（从加好友到报价）</td><td>全链路无卡点</td></tr>
+        </table>
+      </div>
+      <div class="note">
+        <b>并行期怎么排班：</b>旧号继续保持在线（每天登录一次，别让它"长期不活跃"），
+        新号逐步承接新咨询；老客户按名单一个个用新号加过去，加上的在台账打勾。
+        等新号客户数接近旧号，再启动注销。
+      </div>
+      <ul class="ck">
+        <li><input type="checkbox"><span>七天验证表全部通过</span></li>
+        <li><input type="checkbox"><span>主管已确认新号可独立完成一次完整咨询</span></li>
+        <li><input type="checkbox"><span>旧号客户已迁移 ≥ 95%，失败名单已人工补加</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">6</div>
+      <div class="meta">
+        <h3>旧号提交注销（15 天冷静期）</h3>
+        <div class="who"><span>责任人：<i>老师本人</i></span><span>耗时：<i>15 天</i></span><span>风险：<i>不可逆</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>释放前员工的实名占用，彻底切断对方找回账号的可能。</p>
+      <h4>注销前必须满足的 3 个条件</h4>
+      <div class="tw">
+        <table>
+          <tr><th style="width:34%">条件</th><th>不满足怎么办</th></tr>
+          <tr><td>账号<b>只加入一个企业/团队</b></td><td>退出其他所有企业（我 → 设置 → 我的企业 → 编辑 → 退出）</td></tr>
+          <tr><td>不是企业<b>创建人 / 超级管理员</b></td><td>先转让创建人身份，或让超管撤销其管理员权限</td></tr>
+          <tr><td>账号<b>状态正常</b>（未封禁、未被盗）</td><td>封禁状态无法注销，需先申诉解封</td></tr>
+        </table>
+      </div>
+      <h4>操作路径</h4>
+      <p><code>企业微信 → 消息页左上角 ≡ → 设置 → 账号与安全 → 企业微信安全中心 → 注销账号</code></p>
+      <div class="warn">
+        <b>15 天冷静期内不要用旧号登录！</b>冷静期内一旦登录企业微信、使用微信插件、登录关联企业邮箱或加入任何企业，
+        注销申请会<b>自动终止</b>。这条要提前跟老师讲清楚，否则白等半个月。
+      </div>
+      <figure>
+        <img src="{{IMG:cc_faq_c}}" alt="企微官方：注销冷静期15天，超期不可恢复">
+        <figcaption><span>官方原文：冷静期 15 天，期间登录会终止注销，超期不可恢复</span><a href="https://open.work.weixin.qq.com/help2/pc/19607" target="_blank">帮助中心 →</a></figcaption>
+      </figure>
+      <div class="note">
+        <b>为什么不建议"注销后靠离职继承迁客户"：</b>官方写明注销成功后可操作离职继承，但<b>仅支持客户，不支持客户群</b>，
+        而且要多等 15 天。客户群是招生的核心资产，等不起。正确做法是第 4 步先用<b>在职继承</b>把客户和群都迁走，注销只负责"清身份"。
+      </div>
+      <figure>
+        <img src="{{IMG:cc_intro_c}}" alt="企微官方：注销后仅支持离职继承客户，不支持客户群">
+        <figcaption><span>官方原文：注销成功后可离职继承客户，但目前不支持离职继承客户群</span><a href="https://open.work.weixin.qq.com/help2/pc/19607" target="_blank">帮助中心 →</a></figcaption>
+      </figure>
+      <ul class="ck">
+        <li><input type="checkbox"><span>已确认客户与客户群全部迁移完毕</span></li>
+        <li><input type="checkbox"><span>旧号只加入体德智训一个企业</span></li>
+        <li><input type="checkbox"><span>旧号非创建人/超管</span></li>
+        <li><input type="checkbox"><span>已提交注销，记录提交日期</span></li>
+        <li><input type="checkbox"><span>已书面告知老师：冷静期内严禁登录旧号</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Step 7 -->
+  <div class="step">
+    <div class="step-head">
+      <div class="step-no">7</div>
+      <div class="meta">
+        <h3>旧微信号回绑新企微（可选，让老客户还能加旧微信）</h3>
+        <div class="who"><span>责任人：<i>老师本人</i></span><span>耗时：<i>0.5 天</i></span><span>前提：<i>旧企微已注销 + 新号满 7 天</i></span></div>
+      </div>
+    </div>
+    <div class="step-body">
+      <p><b>目标：</b>老师原来那个微信号（客户都存着、朋友圈有沉淀）继续用，同时挂到新的企微上，避免"客户找不到人"。</p>
+      <h4>可行性判断</h4>
+      <ul>
+        <li>旧微信的实名 = 老师本人 → <b>可行</b>（换绑要求新微信实名与企微实名一致，此时两者都是本人，能过）</li>
+        <li>旧微信实名是别人 → <b>不可行</b>，只能重新养一个新微信</li>
+      </ul>
+      <h4>操作与限制</h4>
+      <div class="tw">
+        <table>
+          <tr><th style="width:34%">限制</th><th>说明</th></tr>
+          <tr><td>新企微注册后 <b>7 天内禁换绑</b></td><td>刚建号那几天换不了，别急</td></tr>
+          <tr><td>同一企微 <b>30 天限换绑 1 次</b></td><td>一次做对，别反复试</td></tr>
+          <tr><td>同一微信 <b>30 天限绑 1 个企微</b></td><td>旧微信解绑后要留出窗口期</td></tr>
+          <tr><td>旧微信需<b>未绑定其他企业身份</b></td><td>所以必须等旧企微注销完成后才能绑</td></tr>
+        </table>
+      </div>
+      <p>路径：新企微 → <code>设置 → 账号与安全 → 微信 → 更换微信</code> → 选旧微信授权。</p>
+      <div class="note">
+        <b>换绑的副作用：</b>旧微信关注的"微信插件"会取消关注并清空历史消息，新微信会自动重新关注。
+        如果有未领的红包先领掉。企业微信<b>不支持直接解绑微信，只支持换绑</b>，所以路径就是"换"而不是"解"。
+      </div>
+      <ul class="ck">
+        <li><input type="checkbox"><span>确认旧微信实名 = 老师本人</span></li>
+        <li><input type="checkbox"><span>旧企微已完成注销（满 15 天冷静期）</span></li>
+        <li><input type="checkbox"><span>新企微注册已满 7 天，且 30 天内未换绑过</span></li>
+        <li><input type="checkbox"><span>换绑成功，用旧微信可授权登录新企微</span></li>
+        <li><input type="checkbox"><span>老客户实测：能通过旧微信找到老师</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="migrate">
+  <div class="sec-head"><span class="sec-num">05</span><h2>客户资产迁移详解</h2></div>
+  <p class="sec-sub">这一步决定"换号"到底是无损迁移，还是客户洗一遍。三个数字先记住：24 小时、90 天 2 次、5000 上限。</p>
+
+  <div class="card">
+    <h3>在职继承 vs 离职继承：走哪条</h3>
+    <div class="tw">
+      <table>
+        <tr><th style="width:22%">对比项</th><th style="width:39%">在职继承（推荐）</th><th>离职继承</th></tr>
+        <tr><td>适用</td><td>成员在职、工作有变更，客户转给其他成员</td><td>成员已离职 / 账号已注销</td></tr>
+        <tr><td>生效时间</td><td>24 小时后自动接替</td><td>需先完成注销 + 15 天冷静期</td></tr>
+        <tr><td>客户群</td><td><b>支持</b>，群主自动变更，原成员退群</td><td><b>不支持</b>，只支持客户</td></tr>
+        <tr><td>备注/标签</td><td>24h 自动接替时同步给接替人</td><td>部分同步</td></tr>
+        <tr><td>聊天记录</td><td>不继承</td><td>不继承</td></tr>
+        <tr><td>结论</td><td><span class="tag t-green">本案唯一正确路径</span></td><td><span class="tag t-gray">不适用于客户群，等不起</span></td></tr>
+      </table>
+    </div>
+    <figure>
+      <img src="{{IMG:ih_what_c}}" alt="企微官方：什么是在职继承">
+      <figcaption><span>官方原文：24 小时后自动成为联系人；客户群群主自动变更，原成员退出群聊</span><a href="https://open.work.weixin.qq.com/help2/pc/14704" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+    <figure>
+      <img src="{{IMG:ih_rule_c}}" alt="企微官方：在职继承频率限制">
+      <figcaption><span>官方原文：每客户/客户群 90 天内最多转接 2 次；单次最高 5000 个客户</span><a href="https://open.work.weixin.qq.com/help2/pc/14704" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+    <div class="warn">
+      <b>90 天 2 次是硬约束。</b>别拿真实客户做实验——先拿 2&ndash;3 个内部测试号走一遍流程，
+      确认接替人能收到、能发消息，再批量迁。迁错了次数就没了，第三次只能等 90 天。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>客户为什么会被"转接失败"，怎么补</h3>
+    <div class="tw">
+      <table>
+        <tr><th style="width:30%">失败原因</th><th>表现</th><th style="width:32%">补救</th></tr>
+        <tr><td><b>客户主动拒绝</b></td><td>后台显示"客户已拒绝"</td><td>接替人<b>主动添加</b>该客户；失败不占用 90 天 2 次</td></tr>
+        <tr><td><b>接替人客户数达上限</b></td><td>显示"转接失败"</td><td>调高上限或分批迁移；客户仍在原号</td></tr>
+        <tr><td><b>账号异常</b></td><td>转接失败无明细</td><td>先排查旧号状态，恢复正常后重试</td></tr>
+      </table>
+    </div>
+    <p class="small">注意：一旦新成员接替成功，旧号就<b>无法再给该客户发消息</b>（会提示"客户已转接给其他成员跟进"），客户发给旧号也会被引导到新号。所以迁移要在旧号还健康时做。</p>
+  </div>
+
+  <div class="card">
+    <h3>客户沟通话术：把"换号"说成"升级"</h3>
+    <p>转接会由系统给客户发提示，客户看到陌生账号容易警惕。提前打招呼，通过率能高很多。</p>
+    <div class="tw">
+      <table>
+        <tr><th style="width:20%">时机</th><th>话术</th></tr>
+        <tr>
+          <td><b>转接前 1 天</b><br><span class="small">老师用旧号私聊</span></td>
+          <td>"张姐，我们这边系统要做一次账号升级，明天开始我用新的工作号跟您对接。头像和名字我先发您看一下，到时候有个添加提醒，麻烦您点一下通过～服务还是我负责，不会换人。"</td>
+        </tr>
+        <tr>
+          <td><b>收到转接提示时</b></td>
+          <td>"张姐，就是刚刚说的那个新号，麻烦您点一下通过，我这边就能继续给您发课表和资料了。"</td>
+        </tr>
+        <tr>
+          <td><b>接替成功后</b></td>
+          <td>"已经加上了，之前咱们聊的孩子的情况我都记着，后面有合适的班型我第一时间发您这边。"</td>
+        </tr>
+        <tr>
+          <td><b>客户群公告</b></td>
+          <td>"各位家长好，本群群主将由我（XX）继续为大家服务，群内课程通知和答疑不受影响，感谢配合。"</td>
+        </tr>
+      </table>
+    </div>
+    <div class="note">
+      <b>群迁移要提前说。</b>群主变更后旧号会自动退群，如果没说，客户会觉得"老师怎么不见了"。
+      建议迁移当天在群里发一条公告，并由新号接手回复。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>聊天记录：迁不了，只能"存下来"</h3>
+    <p>官方明确：<strong>在职继承暂不支持继承聊天记录内容</strong>。所以旧号的历史对话不会自动出现在新号里。三个可行做法：</p>
+    <div class="tw">
+      <table>
+        <tr><th style="width:26%">做法</th><th>适用</th><th style="width:30%">说明</th></tr>
+        <tr><td><b>会话存档（推荐）</b></td><td>已开通企微会话内容存档 + 芝麻微客</td><td>文字/图片/语音/文件全留存，新号可在芝麻后台按客户查历史会话</td></tr>
+        <tr><td>关键对话导出</td><td>未开通存档，客户量少</td><td>旧号还在时，把关键报价、承诺、孩子情况整理成客户档案表</td></tr>
+        <tr><td>客户档案表</td><td>所有情况都要做</td><td>客户名 / 孩子年级 / 已报班 / 报价记录 / 下次跟进点，一人一行</td></tr>
+      </table>
+    </div>
+    <figure>
+      <img src="{{IMG:ih_faq_c}}" alt="企微官方：在职继承暂不支持继承聊天记录">
+      <figcaption><span>官方原文：在职继承暂不支持继承聊天记录内容</span><a href="https://open.work.weixin.qq.com/help2/pc/14704" target="_blank">帮助中心 →</a></figcaption>
+    </figure>
+    <div class="warn">
+      <b>合规提醒：</b>会话存档是企微官方付费能力，开通与使用需向员工与客户<b>告知</b>（存档前会有告知页/告知语）。
+      客户聊天记录属于企业数据资产，迁移过程<b>不得导出到个人手机或私人网盘</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="plan">
+  <div class="sec-head"><span class="sec-num">06</span><h2>排期建议：单人 14 天，22 人分批走</h2></div>
+  <p class="sec-sub">不要 22 个人一起动。按"卡死的先救、健康的先登记"排，5 个组每周消化 2&ndash;3 人。</p>
+
+  <div class="card">
+    <h3>单个老师的 14 天节奏</h3>
+    <div class="tl">
+      <div class="item hot"><div class="d">D0</div><div class="t">盘点 + 定级 + 提办卡需求</div><div class="x">当天完成。B1（已卡死）立刻走，B2 排期走。</div></div>
+      <div class="item"><div class="d">D1&ndash;D3</div><div class="t">等卡 + 注册新微信 + 实名</div><div class="x">卡到当天就注册，实名必须本人，做完截图存档。</div></div>
+      <div class="item"><div class="d">D3</div><div class="t">新企微注册 + 加入企业 + 实名</div><div class="x">管理员同步配权限、存档范围、芝麻席位。</div></div>
+      <div class="item hot"><div class="d">D4</div><div class="t">提交在职继承 + 六项资产平移</div><div class="x">当天提交，24h 后（D5）核对接替结果。</div></div>
+      <div class="item"><div class="d">D5&ndash;D11</div><div class="t">双号并行 + 七天验证</div><div class="x">旧号不停用，新号逐个加老客户，跑通一单完整咨询。</div></div>
+      <div class="item hot"><div class="d">D12</div><div class="t">旧号提交注销</div><div class="x">确认客户/群已迁完再提交，之后 15 天不许登录。</div></div>
+      <div class="item"><div class="d">D27&ndash;D42</div><div class="t">冷静期结束 + 旧微信回绑（可选）</div><div class="x">需满足新企微注册满 7 天、30 天内未换绑过。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5 组 22 人的分批节奏</h3>
+    <div class="tw">
+      <table>
+        <tr><th style="width:14%">批次</th><th style="width:24%">对象</th><th style="width:16%">时间</th><th>目标</th></tr>
+        <tr><td><b>第 0 批</b></td><td>已卡死的 2 位老师</td><td>本周内</td><td>先把"登不进去"救回来，客户先靠在职继承保住</td></tr>
+        <tr><td><b>第 1 批</b></td><td>每组 1 名种子老师（5 人）</td><td>第 1&ndash;2 周</td><td>跑通流程、沉淀话术与踩坑点，形成组内示范</td></tr>
+        <tr><td><b>第 2 批</b></td><td>B2 名单中客户量大的（5&ndash;8 人）</td><td>第 3&ndash;4 周</td><td>种子老师带教，运营统一提继承、统一改活码</td></tr>
+        <tr><td><b>第 3 批</b></td><td>其余 B2 + 新入职</td><td>第 5&ndash;6 周</td><td>清尾；新入职一律"本人实名 + 本人微信"入职即合规</td></tr>
+      </table>
+    </div>
+    <div class="ok">
+      <b>从源头堵住：</b>把这套规范写进入职流程——<b>新老师入职当天必须用本人身份证实名的微信注册企微</b>，
+      不允许接手离职同事的企微账号。这一条能保证半年后不再产生新的"实名不符"存量。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="redline">
+  <div class="sec-head"><span class="sec-num">07</span><h2>红线与合规</h2></div>
+  <p class="sec-sub">这套流程是"清理存量"，不是"绕过规则"。以下六条不能踩。</p>
+
+  <div class="card">
+    <div class="tw">
+      <table>
+        <tr><th style="width:6%">#</th><th style="width:26%">红线</th><th>原因</th></tr>
+        <tr><td>1</td><td><b>不得用他人身份证实名新号</b></td><td>这正是本次要清理的问题。用别人的证件等于把风险复制一遍，且违反平台规则</td></tr>
+        <tr><td>2</td><td><b>不得要求离职员工配合刷脸</b></td><td>无法律依据要求离职人员配合，且对方可随时拒绝。用"在职继承"就能解决，不需要其人</td></tr>
+        <tr><td>3</td><td><b>注销不可逆，先迁后销</b></td><td>账号注销、删除企业身份均不可恢复，聊天记录会被清空。顺序错了没有后悔药</td></tr>
+        <tr><td>4</td><td><b>会话存档须告知</b></td><td>属官方付费能力，开通与使用需向员工与客户告知，符合个人信息保护要求</td></tr>
+        <tr><td>5</td><td><b>客户数据不出企业</b></td><td>迁移期间不得把客户名单、聊天记录导出到个人设备或私人网盘</td></tr>
+        <tr><td>6</td><td><b>停用外挂 / 多开 / 聚合工具</b></td><td>平台已在批量清理这类登录方式，是当前集中掉线的主因，且掉线后必须真人刷脸</td></tr>
+      </table>
+    </div>
+    <div class="warn">
+      <b>一个容易被忽略的成本：</b>同一身份证最多实名 5 个企微。
+      老师如果在别的机构也实名过企微，名额会被占。<b>办卡前先让老师自查</b>（尝试实名新号，或回忆是否实名过其他企业的企微），
+      避免卡到最后一步才发现要注销别人的账号。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="faq">
+  <div class="sec-head"><span class="sec-num">08</span><h2>报错速查</h2></div>
+  <p class="sec-sub">照着报错原文找，基本就是这 8 种。</p>
+
+  <div class="card">
+    <div class="tw">
+      <table>
+        <tr><th style="width:38%">报错 / 现象</th><th style="width:24%">原因</th><th>处理</th></tr>
+        <tr>
+          <td><b>"该微信实名认证与当前微信不符"</b></td><td>换绑的新微信与企微实名不一致</td>
+          <td>旧企微是前员工实名，换不了。走新开企微流程（Step 3）</td>
+        </tr>
+        <tr>
+          <td><b>"同一身份认证的账号超过数量限制"</b></td><td>本人身份证已实名 5 个企微</td>
+          <td>注销不再使用的实名账号（不可逆，先确认）；或换用未占满的身份</td>
+        </tr>
+        <tr>
+          <td><b>"注销无法完成"</b></td><td>不满足：只加 1 个企业 / 非创建人超管 / 账号安全</td>
+          <td>按提示逐项排查：退出其他企业、转让创建人、先解封</td>
+        </tr>
+        <tr>
+          <td><b>"该微信已绑定其他企业身份"</b></td><td>目标微信还挂在别的企微上</td>
+          <td>用该微信登录企微，退出所有企业后再绑；或先在原企微换绑</td>
+        </tr>
+        <tr>
+          <td><b>在职继承显示"客户已拒绝"</b></td><td>客户没点通过</td>
+          <td>接替人主动添加；该次失败不占 90 天 2 次</td>
+        </tr>
+        <tr>
+          <td><b>在职继承显示"转接失败"</b></td><td>接替人客户数达上限 / 账号异常</td>
+          <td>调高上限或分批；客户仍在原号，可重试</td>
+        </tr>
+        <tr>
+          <td><b>新号加客户被限制 / 提示异常</b></td><td>新号风控期，动作太快</td>
+          <td>降频（每天 5&ndash;10 个），先养号，不群发不用外挂</td>
+        </tr>
+        <tr>
+          <td><b>实名时摄像头打不开 / 反复退回</b></td><td>版本、相机权限、被占用</td>
+          <td>升级企微到最新版 → 开相机权限 → 关掉占用相机的 App → 重启手机</td>
+        </tr>
+      </table>
+    </div>
+    <div class="note">
+      <b>还是搞不定：</b>企微客户端「我的客服」人工客服，或微信关注"企业微信"公众号 → 找我们 → 联系客服。
+      以管理员身份提问更快，普通成员建议先找企业管理员报备。
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="check">
+  <div class="sec-head"><span class="sec-num">09</span><h2>验收清单</h2></div>
+  <p class="sec-sub">主管按这张表验收。5 项全绿才算这个老师"换号完成"。</p>
+
+  <div class="card">
+    <div class="tw">
+      <table>
+        <tr><th style="width:6%">#</th><th style="width:34%">验收项</th><th style="width:30%">判定标准</th><th>验收人</th></tr>
+        <tr><td>1</td><td>企微实名为本人</td><td>实名页姓名与身份证一致，截图存档</td><td>运营</td></tr>
+        <tr><td>2</td><td>新号可正常获客</td><td>实扫渠道活码能加到新号，能发资料</td><td>主管</td></tr>
+        <tr><td>3</td><td>客户迁移率 ≥ 95%</td><td>后台接替成功数 / 原客户数，失败名单有跟进记录</td><td>运营</td></tr>
+        <tr><td>4</td><td>客户群已完成群主变更</td><td>群主为新号，旧号已退群，群公告已发</td><td>主管</td></tr>
+        <tr><td>5</td><td>会话存档可查历史</td><td>芝麻后台按客户能查到旧号时期会话</td><td>运营</td></tr>
+      </table>
+    </div>
+
+    <h4>现场勾选版（可直接打印给老师填）</h4>
+    <ul class="ck">
+      <li><input type="checkbox"><span>新手机卡已启用，未绑定任何微信/企微</span></li>
+      <li><input type="checkbox"><span>新微信已用本人身份证实名</span></li>
+      <li><input type="checkbox"><span>新企微实名 = 本人</span></li>
+      <li><input type="checkbox"><span>已加入部门，客户联系权限已开</span></li>
+      <li><input type="checkbox"><span>在职继承已提交，客户/群已核对</span></li>
+      <li><input type="checkbox"><span>快捷话术已重建</span></li>
+      <li><input type="checkbox"><span>芝麻微客席位与权限已开</span></li>
+      <li><input type="checkbox"><span>前端留资手机号/微信号已改</span></li>
+      <li><input type="checkbox"><span>渠道活码接待成员已改并实扫验证</span></li>
+      <li><input type="checkbox"><span>七天验证表全部通过</span></li>
+      <li><input type="checkbox"><span>旧号已提交注销（日期：______）</span></li>
+      <li><input type="checkbox"><span>已被告知：冷静期内不登录旧号</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="ref">
+  <div class="sec-head"><span class="sec-num">10</span><h2>官方依据</h2></div>
+  <p class="sec-sub">以上截图均取自企业微信帮助中心原文，可点开核对。</p>
+
+  <div class="refs">
+    <div class="ref"><b>如何进行个人实名认证</b><span class="small">实名入口、微信实名同步、实名不可修改、一证 5 号上限</span><br><a href="https://open.work.weixin.qq.com/help2/pc/cat?doc_id=14958" target="_blank">open.work.weixin.qq.com/help2/pc/cat?doc_id=14958</a></div>
+    <div class="ref"><b>如何更换企业微信绑定的微信</b><span class="small">换绑条件、频率限制（7 天 / 30 天）、常见报错</span><br><a href="https://open.work.weixin.qq.com/help2/pc/17108" target="_blank">open.work.weixin.qq.com/help2/pc/17108</a></div>
+    <div class="ref"><b>如何注销企业微信账号</b><span class="small">注销条件、15 天冷静期、注销后离职继承范围</span><br><a href="https://open.work.weixin.qq.com/help2/pc/19607" target="_blank">open.work.weixin.qq.com/help2/pc/19607</a></div>
+    <div class="ref"><b>如何使用在职继承分配成员的客户</b><span class="small">24h 生效、90 天 2 次、5000 上限、不继承聊天记录</span><br><a href="https://open.work.weixin.qq.com/help2/pc/14704" target="_blank">open.work.weixin.qq.com/help2/pc/14704</a></div>
+  </div>
+
+  <figure>
+    <img src="{{IMG:sw_how_c}}" alt="企微官方：如何换绑微信及频率限制">
+    <figcaption><span>官方原文：换绑入口与频率限制（新注册 7 天内禁换绑、同号 30 天 1 次）</span><a href="https://open.work.weixin.qq.com/help2/pc/17108" target="_blank">帮助中心 →</a></figcaption>
+  </figure>
+</section>
+
+<footer>
+  <div>体德智训 · 招生团队｜企业微信实名异常处置 SOP v1.0</div>
+  <div>编制依据：企微帮助中心官方文档（截图可核）｜建议每季度复盘一次规则变化</div>
+</footer>
+
+</div>
+
+<script>
+// 导航高亮
+const links = [...document.querySelectorAll('nav.toc a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const id = '#' + e.target.id;
+      links.forEach(l=>l.classList.toggle('on', l.getAttribute('href') === id));
+    }
+  });
+},{rootMargin:'-60px 0px -70% 0px'});
+secs.forEach(s=>io.observe(s));
+
+// 清单勾选
+document.querySelectorAll('.ck li').forEach(li=>{
+  const cb = li.querySelector('input');
+  cb.addEventListener('change', ()=> li.classList.toggle('done', cb.checked));
+});
+</script>
+</body>
+</html>
